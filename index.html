@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>语数外学习平台 · 1-6年级进阶</title>
+<style>
+:root{
+  --bg:#0f172a; --card:#1e293b; --card2:#273449; --tx:#e2e8f0; --mut:#94a3b8;
+  --pri:#6366f1; --pri2:#818cf8; --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b;
+  --grd:linear-gradient(135deg,#6366f1,#8b5cf6 50%,#ec4899);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;min-height:100vh}
+.wrap{max-width:680px;margin:0 auto;padding:12px 14px 60px}
+header{position:sticky;top:0;z-index:10;background:rgba(15,23,42,.92);backdrop-filter:blur(8px);padding:10px 0;border-bottom:1px solid #334155;margin:0 -14px 14px;padding-left:14px;padding-right:14px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:800;font-size:17px;background:var(--grd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;font-size:10px;color:var(--mut);font-weight:500}
+.stats{font-size:11px;color:var(--mut);text-align:right}
+.stats b{color:var(--pri2)}
+.btn{border:0;cursor:pointer;border-radius:12px;padding:11px 16px;font-size:15px;font-weight:700;background:var(--card2);color:var(--tx);transition:.15s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--grd);color:#fff}
+.btn.ghost{background:transparent;border:1px solid #475569}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.4}
+h2.sec{font-size:14px;color:var(--mut);margin:18px 2px 10px;letter-spacing:.5px}
+.grid{display:grid;gap:10px}
+.g6{grid-template-columns:repeat(3,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid #334155;border-radius:16px;padding:14px}
+.grade{padding:18px 10px;text-align:center;border-radius:16px;cursor:pointer;font-weight:800;font-size:17px;border:1px solid #334155;background:var(--card);transition:.15s}
+.grade:active{transform:scale(.95)}
+.grade small{display:block;font-size:10px;color:var(--mut);font-weight:500;margin-top:3px}
+.grade.sel{border-color:var(--pri);background:linear-gradient(135deg,#312e81,#4c1d95)}
+.sub{padding:16px 8px;text-align:center;border-radius:14px;cursor:pointer;font-weight:700;border:1px solid #334155;background:var(--card2);transition:.15s}
+.sub:active{transform:scale(.96)}
+.sub .ic{font-size:24px;display:block;margin-bottom:4px}
+.sub .done{font-size:9px;color:var(--mut);margin-top:3px}
+.sub.yu{border-color:#06b6d433}.sub.shu{border-color:#22c55e33}.sub.wai{border-color:#f59e0b33}
+.qbox{background:var(--card);border:1px solid #334155;border-radius:16px;padding:16px}
+.qmeta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);margin-bottom:10px}
+.qmeta .tag{background:var(--card2);padding:3px 9px;border-radius:20px;font-weight:700;color:var(--pri2)}
+.qmeta .tag.shu{color:#4ade80}.qmeta .tag.wai{color:#fbbf24}
+.qtxt{font-size:17px;font-weight:600;margin-bottom:14px;white-space:pre-wrap}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);border:2px solid #334155;border-radius:12px;padding:13px 14px;margin-bottom:9px;color:var(--tx);font-size:15px;cursor:pointer;transition:.12s}
+.opt:active{transform:scale(.98)}
+.opt.ok{border-color:var(--ok);background:#16351f}
+.opt.bad{border-color:var(--bad);background:#3a1414}
+.opt.dis{cursor:default}
+.exp{background:#0b1220;border-left:3px solid var(--pri);border-radius:8px;padding:11px 13px;font-size:14px;color:var(--mut);margin-top:12px;display:none}
+.exp.show{display:block;animation:fi .25s}
+.exp b{color:var(--tx)}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.qnav{display:flex;gap:8px;margin-top:14px}
+.bar{height:7px;background:#1e293b;border-radius:99px;overflow:hidden;margin:10px 0 2px}
+.bar>i{display:block;height:100%;background:var(--grd);transition:.3s}
+.result{text-align:center;padding:24px 8px}
+.score{font-size:54px;font-weight:900;background:var(--grd);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.score small{font-size:18px;color:var(--mut);-webkit-text-fill-color:var(--mut)}
+.stars{font-size:20px;margin:6px 0 10px}
+.wrong{margin-top:18px;text-align:left}
+.witem{background:var(--card);border:1px solid #334155;border-radius:12px;padding:12px;margin-bottom:9px}
+.witem .wt{font-size:14px;font-weight:600;margin-bottom:4px}
+.witem .wa{font-size:13px;color:var(--ok)}
+.witem .we{font-size:12px;color:var(--mut);margin-top:4px}
+.pill{display:inline-block;background:var(--card2);padding:2px 8px;border-radius:99px;font-size:11px;color:var(--mut);margin-right:5px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px;font-size:14px}
+.backbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.idx{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:var(--card2);font-weight:800;font-size:14px;margin-right:8px}
+.toggle{font-size:12px;color:var(--mut);cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<header><div class="wrap hdr">
+  <div class="brand">语数外进阶学习平台<small>1-6 年级 · 难度加强版</small></div>
+  <div class="stats" id="stats">已练 <b id="sDone">0</b> 题<br>正确率 <b id="sAcc">—</b></div>
+</div></header>
+<div class="wrap" id="app"></div>
+
+<script>
+// ============ 题库 ============
+// t: choice 选择 / judge 判断 / fill 填空
+// a: choice→正确选项索引(0起); judge→true/false; fill→标准答案字符串(允许多个用|分隔)
+// e: 解析
+const Q={
+1:{
+ math:[
+  {t:"choice",q:"小明前面有4人、后面有5人，这一队共有几人？",o:["9人","10人","11人","8人"],a:1,e:"4(前)+1(小明)+5(后)=10人，别忘了小明自己。"},
+  {t:"choice",q:"16－9＝？",o:["6","7","8","9"],a:1,e:"16－9=7，破十法：16拆10+6，10－9=1，1+6=7。"},
+  {t:"choice",q:"一根绳子剪4刀，能分成几段？",o:["4段","5段","6段","3段"],a:1,e:"每剪1刀多1段，4刀→5段。"},
+  {t:"choice",q:"△+△=10，△+○=13，○＝？",o:["5","8","3","7"],a:1,e:"△=5，则○=13－5=8。"},
+  {t:"choice",q:"哥哥有12颗糖，给弟弟3颗后两人一样多，弟弟原来有几颗？",o:["9颗","6颗","3颗","5颗"],a:1,e:"给3颗后哥哥剩9，弟弟也有9，弟弟原来9－3=6颗。"},
+  {t:"choice",q:"找规律：2，4，6，8，(  )",o:["9","10","12","11"],a:1,e:"每次+2，下一个是10。"},
+  {t:"fill",q:"最大的两位数比最小的两位数大多少？（写数字）",a:"89",e:"99－10=89。"},
+  {t:"choice",q:"时针指3、分针指12，是几点？",o:["3点","6点","12点","9点"],a:0,e:"分针指12、时针指3，即3点整。"}
+ ],
+ chinese:[
+  {t:"choice",q:"“日”字加一笔，不能变成下面哪个字？",o:["白","目","田","电"],a:3,e:"白/目/田/甲/由都可由“日”加一笔得到，“电”不是。"},
+  {t:"choice",q:"“一”加“人”组成什么字？",o:["大","天","太","个"],a:0,e:"一+人=大。"},
+  {t:"choice",q:"j、q、x 和 ü 相拼时，ü 的两点怎样？",o:["去掉","保留","变大","变u"],a:0,e:"j q x 和 ü 拼写时去两点仍读 ü。"},
+  {t:"choice",q:"《静夜思》的作者是？",o:["李白","杜甫","白居易","王维"],a:0,e:"李白作《静夜思》：床前明月光……"},
+  {t:"choice",q:"“天”的反义词是？",o:["地","上","大","空"],a:0,e:"天地、上下、大小互为反义词。"},
+  {t:"fill",q:"“一去二三里”的下一句开头两字是？（烟__）",a:"烟村",e:"一去二三里，烟村四五家。"},
+  {t:"choice",q:"整体认读音节一共有几个？",o:["13个","16个","18个","12个"],a:1,e:"共16个：zhi chi shi ri zi ci si yi wu yu ye yue yuan yin yun ying。"},
+  {t:"choice",q:"“木”字加一笔不可能是？",o:["本","禾","术","林"],a:3,e:"本/禾/术都由“木”加一笔，“林”是两个木。"}
+ ],
+ english:[
+  {t:"choice",q:"26个字母中第1个字母是？",o:["A","B","a","Z"],a:0,e:"字母表第一个是 A/a。"},
+  {t:"choice",q:"“apple”的中文是？",o:["香蕉","苹果","橘子","梨"],a:1,e:"apple=苹果。"},
+  {t:"choice",q:"早上好怎么说？",o:["Good night","Good morning","Good evening","Hello night"],a:1,e:"Good morning=早上好。"},
+  {t:"choice",q:"“red”是什么颜色？",o:["蓝色","红色","绿色","黄色"],a:1,e:"red=红色。"},
+  {t:"choice",q:"数字 three 是几？",o:["2","3","4","5"],a:1,e:"three=3。"},
+  {t:"choice",q:"“How are you?”最合适的回答是？",o:["I'm fine, thank you.","I'm 9.","My name is Tom.","Goodbye."],a:0,e:"对方问“你好吗”，回答 I'm fine, thank you。"},
+  {t:"choice",q:"26个字母里的元音字母有几个？",o:["3个","4个","5个","6个"],a:2,e:"元音字母 a e i o u，共5个。"},
+  {t:"choice",q:"“dog”的中文是？",o:["猫","狗","猪","鸟"],a:1,e:"dog=狗。"}
+ ]
+},
+2:{
+ math:[
+  {t:"choice",q:"7×8＝？",o:["54","56","58","48"],a:1,e:"七八五十六。"},
+  {t:"choice",q:"25÷6＝? 余 ?",o:["4余1","4余2","3余7","5余5"],a:0,e:"25÷6=4……1。"},
+  {t:"choice",q:"一根绳子对折再对折，从中间剪一刀，分成几段？",o:["4段","5段","6段","8段"],a:1,e:"对折两次成4股，剪一刀把4股断开→5段。"},
+  {t:"choice",q:"三个小朋友每两人握一次手，共握几次？",o:["3次","6次","4次","5次"],a:0,e:"组合 C(3,2)=3 次。"},
+  {t:"choice",q:"小红家到学校有3条路，学校到公园2条路，经学校到公园共几种走法？",o:["5种","6种","8种","9种"],a:1,e:"3×2=6 种。"},
+  {t:"choice",q:"找规律：1，3，5，7，(  )",o:["8","9","10","11"],a:1,e:"奇数序列，下一个9。"},
+  {t:"fill",q:"1米＝(   )厘米（写数字）",a:"100",e:"1米=100厘米。"},
+  {t:"choice",q:"时针从3走到6，经过多长时间？",o:["2小时","3小时","6小时","9小时"],a:1,e:"3到6走3个大格=3小时。"}
+ ],
+ chinese:[
+  {t:"choice",q:"“亡羊补牢”告诉我们？",o:["及时补救还不晚","羊很贵","牢要修好","晚了没用"],a:0,e:"亡羊补牢：出了问题及时补救，可避免更大损失。"},
+  {t:"choice",q:"“刻舟求剑”讽刺什么样的人？",o:["聪明的人","不知变通的人","勇敢的人","勤劳的人"],a:1,e:"讽刺拘泥成法、不知变通的人。"},
+  {t:"choice",q:"“跑得快”里应填？",o:["的","地","得","着"],a:2,e:"动词后接补充说明用“得”：跑得快。"},
+  {t:"choice",q:"《春晓》作者是？",o:["李白","孟浩然","杜甫","王之涣"],a:1,e:"孟浩然《春晓》：春眠不觉晓……"},
+  {t:"choice",q:"“鹅鹅鹅，曲项向天歌”出自谁？",o:["骆宾王","李白","白居易","杜甫"],a:0,e:"骆宾王七岁作《咏鹅》。"},
+  {t:"choice",q:"“美丽”的近义词是？",o:["丑陋","漂亮","高大","可爱"],a:1,e:"美丽≈漂亮。"},
+  {t:"choice",q:"“蓝蓝的天空”中“蓝蓝”是？",o:["ABB式叠词","成语","反义词","数词"],a:0,e:"蓝蓝为叠词，属ABB/XX式形容。"},
+  {t:"choice",q:"陈述句末尾用什么标点？",o:["问号","句号","叹号","逗号"],a:1,e:"陈述句末用句号。"}
+ ],
+ english:[
+  {t:"choice",q:"“banana”的中文是？",o:["苹果","香蕉","葡萄","西瓜"],a:1,e:"banana=香蕉。"},
+  {t:"choice",q:"“What's your name?”的回答开头是？",o:["My name is","I'm fine","How are you","Thank you"],a:0,e:"回答：My name is…"},
+  {t:"choice",q:"“mother”的中文是？",o:["爸爸","妈妈","奶奶","姑姑"],a:1,e:"mother=妈妈。"},
+  {t:"choice",q:"“I have a book”的中文是？",o:["我是一本书","我有一本书","我喜欢书","书是我的"],a:1,e:"I have=我有，a book=一本书。"},
+  {t:"choice",q:"“yellow”是什么颜色？",o:["黄色","蓝色","紫色","棕色"],a:0,e:"yellow=黄色。"},
+  {t:"choice",q:"“How old are you?”问的是什么？",o:["姓名","年龄","颜色","爱好"],a:1,e:"How old are you=你多大了(年龄)。"},
+  {t:"choice",q:"“foot”的复数是？",o:["foots","feet","footes","feets"],a:1,e:"foot→feet，不规则变化。"},
+  {t:"choice",q:"“stand up”的中文是？",o:["坐下","起立","站立不动","跳起"],a:1,e:"stand up=起立。"}
+ ]
+},
+3:{
+ math:[
+  {t:"choice",q:"25×16＝？",o:["360","400","420","410"],a:1,e:"25×16=25×4×4=400。"},
+  {t:"choice",q:"一个数除以5商12余3，这个数是？",o:["60","63","65","58"],a:1,e:"5×12+3=63。"},
+  {t:"choice",q:"两数和为30、差为6，较大的数是？",o:["18","12","15","24"],a:0,e:"和差问题：(30+6)÷2=18。"},
+  {t:"choice",q:"鸡兔共10只、脚共26只，兔有几只？",o:["2只","3只","4只","5只"],a:1,e:"假设全是鸡共20脚，多6脚，每兔多2脚→兔3只。"},
+  {t:"choice",q:"一根木头锯3段要6分钟，锯5段要几分钟？",o:["10分钟","12分钟","15分钟","8分钟"],a:1,e:"锯3段=锯2次，每次3分钟；锯5段=锯4次=12分钟。"},
+  {t:"choice",q:"爸爸35岁、儿子8岁，5年后爸爸比儿子大几岁？",o:["22岁","27岁","32岁","30岁"],a:1,e:"年龄差不变：35－8=27岁。"},
+  {t:"choice",q:"用2、3、4能组成几个不同的三位数？",o:["3个","6个","9个","4个"],a:1,e:"排列 A(3,3)=6 个。"},
+  {t:"choice",q:"100－99+98－97+……+2－1＝？",o:["50","51","49","100"],a:0,e:"每对(98－97)等=1，共50组，结果50。"}
+ ],
+ chinese:[
+  {t:"choice",q:"“掩耳盗铃”比喻？",o:["自欺欺人","勇敢做事","聪明机智","贪心不足"],a:0,e:"掩耳盗铃：自己欺骗自己。"},
+  {t:"choice",q:"“守株待兔”告诉我们？",o:["靠运气不行","兔子跑得快","树桩有用","要种田"],a:0,e:"不能心存侥幸、靠运气，要靠真本事。"},
+  {t:"choice",q:"“弯弯的月亮像小船”用了什么修辞？",o:["拟人","比喻","夸张","排比"],a:1,e:"把月亮比作小船，是比喻。"},
+  {t:"choice",q:"《望庐山瀑布》作者是？",o:["李白","杜甫","王维","苏轼"],a:0,e:"李白：飞流直下三千尺……"},
+  {t:"choice",q:"“欲穷千里目”的下一句是？",o:["更上一层楼","天涯若比邻","黄河入海流","疑是银河落九天"],a:0,e:"欲穷千里目，更上一层楼。"},
+  {t:"choice",q:"“花儿对我笑”用了什么修辞？",o:["比喻","拟人","夸张","排比"],a:1,e:"把花儿当人来写，是拟人。"},
+  {t:"choice",q:"“不仅……而且……”是？",o:["并列关系","递进关系","转折关系","因果关系"],a:1,e:"递进关系。"},
+  {t:"choice",q:"中国四大名著不含？",o:["西游记","红楼梦","聊斋志异","水浒传"],a:2,e:"四大名著：西游记、红楼梦、三国演义、水浒传。"}
+ ],
+ english:[
+  {t:"choice",q:"It's ___ apple.",o:["a","an","the","/" ],a:1,e:"apple以元音开头用 an。"},
+  {t:"choice",q:"She ___ a teacher.",o:["am","is","are","be"],a:1,e:"第三人称单数用 is。"},
+  {t:"choice",q:"I ___ a student.",o:["am","is","are","be"],a:0,e:"I 配 am。"},
+  {t:"choice",q:"They ___ playing.",o:["am","is","are","be"],a:2,e:"They 配 are。"},
+  {t:"choice",q:"“book”的复数是？",o:["bookes","books","book","bookies"],a:1,e:"直接加 s：books。"},
+  {t:"choice",q:"“go”的 ing 形式是？",o:["go","going","goes","goed"],a:1,e:"go→going。"},
+  {t:"choice",q:"“tall”的比较级是？",o:["tall","taller","tallest","more tall"],a:1,e:"短词加 er：taller。"},
+  {t:"choice",q:"“Thank you”的回答是？",o:["You're welcome","How are you","I'm fine","See you"],a:0,e:"礼貌回答 You're welcome。"}
+ ]
+},
+4:{
+ math:[
+  {t:"choice",q:"25×32＝？",o:["700","800","850","900"],a:1,e:"25×32=25×4×8=800。"},
+  {t:"choice",q:"鸡兔同笼：35头94脚，鸡有几只？",o:["23只","24只","12只","11只"],a:0,e:"兔=(94－35×2)÷2=12，鸡=35－12=23。"},
+  {t:"choice",q:"甲乙相距300km，甲速40、乙速60，相向而行几小时相遇？",o:["2小时","3小时","4小时","5小时"],a:1,e:"300÷(40+60)=3 小时。"},
+  {t:"choice",q:"甲是乙的3倍，甲乙之和40，甲是？",o:["10","30","20","15"],a:1,e:"乙=40÷4=10，甲=30。"},
+  {t:"choice",q:"1+2+3+……+100＝？",o:["5000","5050","5150","5500"],a:1,e:"高斯求和：(1+100)×100÷2=5050。"},
+  {t:"choice",q:"找规律：1，4，9，16，(  )",o:["20","25","24","36"],a:1,e:"平方数 1² 2² 3² 4² 5²=25。"},
+  {t:"choice",q:"用0、1、2、3能组成几个无重复数字的三位数？",o:["12个","18个","24个","16个"],a:1,e:"百位3选(非0)，十位3选，个位2选：3×3×2=18。"},
+  {t:"choice",q:"时钟3点整，时针与分针的夹角是？",o:["60°","90°","120°","180°"],a:1,e:"3点整夹角=3×30°=90°。"}
+ ],
+ chinese:[
+  {t:"choice",q:"“滥竽充数”告诉我们？",o:["没有真本事混不长久","乐器很好听","人多力量大","要勤学"],a:0,e:"没有真本领终会露馅。"},
+  {t:"choice",q:"“画龙点睛”比喻？",o:["画画好看","关键处用一两句使内容生动","眼睛重要","龙会飞"],a:1,e:"在关键处加上精辟语句，使整体更生动。"},
+  {t:"choice",q:"“海内存知己”下一句是？",o:["天涯若比邻","更上一层楼","疑是银河落九天","春风送暖入屠苏"],a:0,e:"海内存知己，天涯若比邻。"},
+  {t:"choice",q:"《赠汪伦》作者是？",o:["李白","杜甫","白居易","孟浩然"],a:0,e:"李白：桃花潭水深千尺……"},
+  {t:"choice",q:"“飞流直下三千尺”用了什么修辞？",o:["比喻","夸张","拟人","排比"],a:1,e:"用“三千尺”夸大，是夸张。"},
+  {t:"choice",q:"“己所不欲，勿施于人”出自？",o:["《论语》","《孟子》","《诗经》","《道德经》"],a:0,e:"出自《论语》。"},
+  {t:"choice",q:"“我基本全部做完了”的语病是？",o:["基本和全部矛盾","少了主语","用词重复","没有语病"],a:0,e:"“基本”与“全部”矛盾。"},
+  {t:"choice",q:"“停车坐爱枫林晚”作者是？",o:["杜牧","李白","杜甫","王维"],a:0,e:"杜牧《山行》。"}
+ ],
+ english:[
+  {t:"choice",q:"He ___ to school every day.",o:["go","goes","going","went"],a:1,e:"第三人称单数一般现在时加 es：goes。"},
+  {t:"choice",q:"“Do you like apples?” “Yes, I ___.”",o:["do","am","are","like"],a:0,e:"用助动词 do 回答：Yes, I do。"},
+  {t:"choice",q:"“yesterday”的中文是？",o:["今天","昨天","明天","前天"],a:1,e:"yesterday=昨天。"},
+  {t:"choice",q:"“I played football”是什么时态？",o:["一般现在时","一般过去时","现在进行时","将来时"],a:1,e:"played 是过去式，一般过去时。"},
+  {t:"choice",q:"“run”的过去式是？",o:["runed","ran","runs","running"],a:1,e:"run→ran，不规则。"},
+  {t:"choice",q:"“big”的反义词是？",o:["large","small","tall","long"],a:1,e:"big↔small。"},
+  {t:"choice",q:"There ___ a book on the desk.",o:["is","are","am","be"],a:0,e:"单数用 is。"},
+  {t:"choice",q:"“What time is it?” 回答是？",o:["It's nine o'clock.","I'm nine.","Yes, it is.","I like it."],a:0,e:"问时间，答具体时间。"}
+ ]
+},
+5:{
+ math:[
+  {t:"choice",q:"1/2 + 1/3 ＝？",o:["2/5","5/6","1/6","7/6"],a:1,e:"通分：3/6+2/6=5/6。"},
+  {t:"choice",q:"20以内最大的质数是？",o:["17","19","18","20"],a:1,e:"19 是20以内最大质数。"},
+  {t:"choice",q:"12和18的最大公约数是？",o:["3","6","9","2"],a:1,e:"12=2²×3，18=2×3²，GCD=2×3=6。"},
+  {t:"choice",q:"方程 2x+5=15，x＝？",o:["5","10","7.5","2.5"],a:0,e:"2x=10，x=5。"},
+  {t:"choice",q:"三角形底6、高4，面积是？",o:["12","24","10","20"],a:0,e:"6×4÷2=12。"},
+  {t:"choice",q:"找规律：2，3，5，7，11，(  )",o:["12","13","15","14"],a:1,e:"质数序列，下一个13。"},
+  {t:"choice",q:"甲独做5天完成、乙独做10天完成，合作需几天？",o:["10/3天","3天","5天","15天"],a:0,e:"效率和1/5+1/10=3/10，需10/3≈3.33天。"},
+  {t:"choice",q:"100以内既不是质数也不是合数的数是？",o:["0","1","2","9"],a:1,e:"1 既不是质数也不是合数。"}
+ ],
+ chinese:[
+  {t:"choice",q:"“入木三分”最初形容？",o:["书法笔力雄健","画画逼真","说话深刻","雕刻精巧"],a:0,e:"原形容王羲之书法笔力强劲，后指分析深刻。"},
+  {t:"choice",q:"“刘姥姥进大观园”出自？",o:["《水浒传》","《红楼梦》","《西游记》","《三国演义》"],a:1,e:"《红楼梦》。"},
+  {t:"choice",q:"“但愿人长久，千里共婵娟”作者是？",o:["李白","苏轼","辛弃疾","李清照"],a:1,e:"苏轼《水调歌头》。"},
+  {t:"choice",q:"“学而时习之”出自？",o:["《论语》","《孟子》","《大学》","《中庸》"],a:0,e:"《论语》开篇。"},
+  {t:"choice",q:"“粉骨碎身浑不怕，要留清白在人间”写的是？",o:["石灰","梅花","竹石","煤炭"],a:0,e:"于谦《石灰吟》。"},
+  {t:"choice",q:"“孤帆远影碧空尽”中“帆”借代？",o:["船","帆布","风","人"],a:0,e:"以“帆”借代“船”。"},
+  {t:"choice",q:"“鲁智深”出自哪部名著？",o:["《水浒传》","《三国演义》","《西游记》","《红楼梦》"],a:0,e:"《水浒传》人物。"},
+  {t:"choice",q:"“虽然……但是……”是？",o:["转折关系","递进关系","并列关系","因果关系"],a:0,e:"转折关系。"}
+ ],
+ english:[
+  {t:"choice",q:"I ___ reading a book now.",o:["am","is","are","be"],a:0,e:"I 配 am，现在进行时。"},
+  {t:"choice",q:"She ___ to Beijing yesterday.",o:["go","goes","went","going"],a:2,e:"yesterday 用过去式 went。"},
+  {t:"choice",q:"“good”的比较级是？",o:["gooder","better","best","more good"],a:1,e:"good→better（不规则）。"},
+  {t:"choice",q:"“I will go tomorrow”是什么时态？",o:["一般现在时","一般将来时","过去时","进行时"],a:1,e:"will+动词原形→一般将来时。"},
+  {t:"choice",q:"“child”的复数是？",o:["childs","children","childes","childrens"],a:1,e:"child→children（不规则）。"},
+  {t:"choice",q:"“in front of”的中文是？",o:["在……后面","在……前面","在……旁边","在……上面"],a:1,e:"in front of=在……前面。"},
+  {t:"choice",q:"“What did you do?”问的是？",o:["你在做什么","你做了什么","你要做什么","你是谁"],a:1,e:"did 表过去，问过去做了什么。"},
+  {t:"choice",q:"“How much”问的是？",o:["多少时间","多少钱/数量","多少岁","多远"],a:1,e:"How much 问价格或不可数数量。"}
+ ]
+},
+6:{
+ math:[
+  {t:"choice",q:"圆的面积，半径 r=2，结果是？",o:["4π","2π","8π","16π"],a:0,e:"S=πr²=4π。"},
+  {t:"choice",q:"一件衣服打八折，原价100元，现价？",o:["20元","80元","90元","120元"],a:1,e:"100×0.8=80 元。"},
+  {t:"choice",q:"比例 3:4＝?:8 中，?＝？",o:["5","6","7","8"],a:1,e:"内项积=外项积：4×?=3×8→?=6。"},
+  {t:"choice",q:"甲10天、乙15天完成工程，合作需几天？",o:["5天","6天","7天","8天"],a:1,e:"效率和1/10+1/15=1/6，需6天。"},
+  {t:"choice",q:"圆柱底面半径2、高5，体积是？",o:["10π","20π","15π","40π"],a:1,e:"V=πr²h=π×4×5=20π。"},
+  {t:"choice",q:"甲乙相距100m，甲速5、乙速3同向追及，甲几分钟追上？",o:["40分钟","50分钟","30分钟","60分钟"],a:1,e:"100÷(5－3)=50 分钟。"},
+  {t:"choice",q:"2/5 ÷ 1/10 ＝？",o:["1/25","4","2/50","1/4"],a:1,e:"除以一个数=乘它的倒数：2/5×10=4。"},
+  {t:"choice",q:"比例尺1:100000，图上2cm 表示实际？",o:["200m","2km","20km","200cm"],a:1,e:"2cm×100000=200000cm=2km。"}
+ ],
+ chinese:[
+  {t:"choice",q:"“三人行，必有我师”出自？",o:["《论语》","《孟子》","《荀子》","《诗经》"],a:0,e:"《论语·述而》。"},
+  {t:"choice",q:"“先天下之忧而忧”作者是？",o:["范仲淹","欧阳修","王安石","苏轼"],a:0,e:"范仲淹《岳阳楼记》。"},
+  {t:"choice",q:"“醉翁之意不在酒”作者是？",o:["欧阳修","范仲淹","李白","苏轼"],a:0,e:"欧阳修《醉翁亭记》。"},
+  {t:"choice",q:"《草原》的作者是？",o:["老舍","巴金","冰心","鲁迅"],a:0,e:"老舍《草原》。"},
+  {t:"choice",q:"“但使龙城飞将在”中“飞将”指？",o:["李广","霍去病","卫青","岳飞"],a:0,e:"指汉代“飞将军”李广。"},
+  {t:"choice",q:"“不识庐山真面目，只缘身在此山中”蕴含哲理？",o:["当局者迷","高山险峻","风景美丽","登高望远"],a:0,e:"身在局中反而不识全局，当局者迷。"},
+  {t:"choice",q:"“出师未捷身先死”写的是？",o:["诸葛亮","关羽","刘备","曹操"],a:0,e:"杜甫《蜀相》写诸葛亮。"},
+  {t:"choice",q:"《己亥杂诗》作者是？",o:["龚自珍","鲁迅","梁启超","秋瑾"],a:0,e:"龚自珍：九州生气恃风雷……"}
+ ],
+ english:[
+  {t:"choice",q:"I ___ a letter tomorrow.",o:["write","will write","wrote","writing"],a:1,e:"tomorrow 用 will+原形：一般将来时。"},
+  {t:"choice",q:"She has lived here ___ 3 years.",o:["for","since","in","ago"],a:0,e:"一段时间用 for。"},
+  {t:"choice",q:"“interesting”的比较级是？",o:["interestinger","more interesting","most interesting","interesting"],a:1,e:"多音节词用 more+原级。"},
+  {t:"choice",q:"“I was reading when he came.”的结构是？",o:["现在进行时+过去时","过去进行时+一般过去时","两个过去时","将来时"],a:1,e:"主句过去进行时，when 从句一般过去时。"},
+  {t:"choice",q:"“many”修饰？",o:["不可数名词","可数名词复数","单数名词","所有名词"],a:1,e:"many 修饰可数名词复数。"},
+  {t:"choice",q:"“must”表示？",o:["建议","必须","请求","过去"],a:1,e:"must=必须。"},
+  {t:"choice",q:"He said he ___ a student.",o:["is","was","are","be"],a:1,e:"宾语从句主句过去时，从句时态一致用 was。"},
+  {t:"choice",q:"“How long have you studied English?”应回答？",o:["For 5 years.","Yes, I do.","I like it.","It's English."],a:0,e:"现在完成时+一段时间，用 For… 回答。"}
+ ]
+}
+};
+
+const SUBS=[
+ {k:"chinese",n:"语文",c:"yu",ic:"📖"},
+ {k:"math",n:"数学",c:"shu",ic:"🔢"},
+ {k:"english",n:"英语",c:"wai",ic:"🔤"}
+];
+const TYPEN={choice:"选择",judge:"判断",fill:"填空"};
+
+// ============ 状态 ============
+const LS_KEY="study_platform_v1";
+let S=load();
+function load(){try{return JSON.parse(localStorage.getItem(LS_KEY))||{}}catch(e){return{}}}
+function save(){localStorage.setItem(LS_KEY,JSON.stringify(S));updStats()}
+function updStats(){
+ let done=0,corr=0;
+ Object.keys(S).forEach(g=>{Object.keys(S[g]||{}).forEach(sb=>{let r=S[g][sb];if(r){done+=r.ans||0;corr+=r.ok||0}})});
+ document.getElementById('sDone').textContent=done;
+ document.getElementById('sAcc').textContent=done?Math.round(corr/done*100)+'%':'—';
+}
+updStats();
+
+let cur={g:null,sb:null}; // 当前选中年级/科目
+
+// ============ 渲染 ============
+const app=document.getElementById('app');
+function el(h){const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
+
+function home(){
+ cur.g=null;cur.sb=null;
+ app.innerHTML='';
+ app.appendChild(el(`<div class="backbar"><b style="font-size:16px">选择年级</b></div>`));
+ const gg=el('<div class="grid g6" id="grades"></div>');
+ for(let i=1;i<=6;i++){
+  const doneCnt=Object.keys(S[i]||{}).length;
+  const d=document.createElement('div');
+  d.className='grade';
+  d.innerHTML=`${i}年级<small>${doneCnt?doneCnt+'/3 科已练':'点击开始'}</small>`;
+  d.onclick=()=>{cur.g=i;selSub()};
+  gg.appendChild(d);
+ }
+ app.appendChild(gg);
+ app.appendChild(el(`<div class="empty" style="margin-top:20px">💡 每个年级分 <b>语/数/外</b> 三科，难度高于课本标准，含拓展与奥数题型。做完自动记录分数与错题。</div>`));
+}
+
+function selSub(){
+ app.innerHTML='';
+ app.appendChild(el(`<div class="backbar"><button class="btn sm ghost" onclick="home()">← 年级</button><b>第 ${cur.g} 年级 · 选择科目</b></div>`));
+ const sg=el('<div class="grid g3"></div>');
+ SUBS.forEach(s=>{
+  const r=S[cur.g]?.[s.k];
+  const d=document.createElement('div');
+  d.className='sub '+s.c;
+  let doneTxt=r?`最高 ${(r.bestScore||0)}/${r.total||Q[cur.g][s.k].length}`:'未练习';
+  d.innerHTML=`<span class="ic">${s.ic}</span>${s.n}<div class="done">${doneTxt}</div>`;
+  d.onclick=()=>{cur.sb=s.k;startQuiz()};
+  sg.appendChild(d);
+ });
+ app.appendChild(sg);
+ // 错题入口
+ const wk=cur.g+'_'+''+'wrong';
+ const allWrong=[];
+ Object.keys(S[cur.g]||{}).forEach(sb=>{(S[cur.g][sb]?.wrong||[]).forEach(w=>allWrong.push({...w,sb}))});
+ if(allWrong.length){
+  app.appendChild(el(`<h2 class="sec">该年级错题本（${allWrong.length}）</h2>`));
+  allWrong.slice(0,6).forEach(w=>{
+   const sn=SUBS.find(x=>x.k===w.sb).n;
+   app.appendChild(el(`<div class="witem"><div class="wt"><span class="pill">${sn}</span>${w.q}</div><div class="wa">正确：${w.ans}</div>${w.e?`<div class="we">${w.e}</div>`:''}</div>`));
+  });
+ }
+}
+
+let quiz={items:[],i:0,ans:[],ok:0,locked:false};
+function startQuiz(){
+ quiz={items:Q[cur.g][cur.sb].slice(),i:0,ans:[],ok:0,locked:false};
+ renderQ();
+}
+function renderQ(){
+ const total=quiz.items.length, idx=quiz.i, it=quiz.items[idx];
+ if(!it){result();return}
+ app.innerHTML='';
+ app.appendChild(el(`<div class="backbar"><button class="btn sm ghost" onclick="selSub()">← 返回</button><b>${SUBS.find(s=>s.k===cur.sb).n} · ${cur.g}年级</b></div>`));
+ app.appendChild(el(`<div class="bar"><i style="width:${idx/total*100}%"></i></div>`));
+ const box=el(`<div class="qbox"></div>`);
+ const sn=cur.sb;
+ box.appendChild(el(`<div class="qmeta"><span class="tag ${sn==='math'?'shu':sn==='english'?'wai':''}">${SUBS.find(s=>s.k===cur.sb).n} · ${TYPEN[it.t]}</span><span>第 ${idx+1} / ${total} 题</span></div>`));
+ box.appendChild(el(`<div class="qtxt"><span class="idx">${idx+1}</span>${it.q}</div>`));
+
+ if(it.t==='choice'){
+  it.o.forEach((op,oi)=>{
+   const b=el(`<button class="opt">${op}</button>`);
+   b.onclick=()=>answer(oi,op,b,it);
+   box.appendChild(b);
+  });
+ }else if(it.t==='judge'){
+  [true,false].forEach(v=>{
+   const b=el(`<button class="opt">${v?'✔ 正确':'✘ 错误'}</button>`);
+   b.onclick=()=>answer(v,v,b,it);
+   box.appendChild(b);
+  });
+ }else if(it.t==='fill'){
+  const inp=el(`<div style="display:flex;gap:8px"><input id="fill" placeholder="输入答案" style="flex:1;background:var(--card2);border:2px solid #334155;border-radius:12px;padding:12px;color:var(--tx);font-size:16px" autocomplete="off"><button class="btn pri" id="fillbtn">提交</button></div>`);
+  box.appendChild(inp);
+  const submit=()=>{const val=document.getElementById('fill').value.trim();answer(val,val,null,it)};
+  document.getElementById('fillbtn').onclick=submit;
+  setTimeout(()=>document.getElementById('fill')?.focus(),50);
+ }
+ const exp=el(`<div class="exp" id="exp"><b>解析：</b>${it.e}</div>`);
+ box.appendChild(exp);
+ app.appendChild(box);
+ // 导航
+ const nav=el(`<div class="qnav" id="nav"></div>`);
+ const nb=el(`<button class="btn pri" id="next" style="flex:1" disabled>${idx+1===total?'查看成绩':'下一题 →'}</button>`);
+ nb.onclick=()=>{quiz.i++;renderQ()};
+ nav.appendChild(nb);
+ app.appendChild(nav);
+}
+
+function answer(val,disp,btn,it){
+ if(quiz.locked)return;
+ const total=quiz.items.length;
+ let correct=false;
+ if(it.t==='choice'){correct=val===it.a}
+ else if(it.t==='judge'){correct=val===it.a}
+ else if(it.t==='fill'){
+  const accs=String(it.a).split('|').map(s=>s.trim().toLowerCase());
+  correct=accs.includes(String(val).trim().toLowerCase());
+ }
+ quiz.locked=true;
+ quiz.ans.push({q:it.q,a:it.t==='choice'?it.o[it.a]:it.t==='judge'?(it.a?'正确':'错误'):it.a,you:disp,ok:correct,e:it.e});
+ if(correct)quiz.ok++;
+
+ // 标记
+ if(it.t==='choice'||it.t==='judge'){
+  const opts=document.querySelectorAll('.opt');
+  opts.forEach((o,oi)=>{
+   const ansVal=it.t==='choice'?oi:(oi===0);
+   o.classList.add('dis');
+   if(ansVal===it.a)o.classList.add('ok');
+   if(oi=== (it.t==='choice'?val:(val?0:1)) && !correct)o.classList.add('bad');
+  });
+ }else{
+  const inp=document.getElementById('fill');
+  inp.style.borderColor=correct?'var(--ok)':'var(--bad)';
+  inp.style.background=correct?'#16351f':'#3a1414';
+  if(!correct){
+   box.appendChild?0:0;
+   // 显示正确答案
+   const ca=el(`<div style="margin-top:9px;font-size:14px;color:var(--ok)">正确答案：${it.a}</div>`);
+   document.querySelector('.qbox').insertBefore(ca, document.getElementById('exp'));
+  }
+ }
+ document.getElementById('exp').classList.add('show');
+ document.getElementById('next').disabled=false;
+ if(correct){/*可加音效*/}
+}
+
+function result(){
+ const total=quiz.items.length, sc=quiz.ok;
+ // 保存
+ if(!S[cur.g])S[cur.g]={};
+ const prev=S[cur.g][cur.sb];
+ const wrong=quiz.ans.filter(a=>!a.ok).map(a=>({q:a.q,ans:a.a,e:a.e}));
+ const ansCount=(prev?.ans||0)+total;
+ const okCount=(prev?.ok||0)+sc;
+ S[cur.g][cur.sb]={bestScore:Math.max(prev?.bestScore||0,sc),total,ans:ansCount,ok:okCount,wrong};
+ save();
+
+ app.innerHTML='';
+ const rate=Math.round(sc/total*100);
+ const stars=rate>=90?'★★★':rate>=60?'★★☆':'★☆☆';
+ const r=el(`<div class="result">
+  <div class="score">${sc}<small> / ${total}</small></div>
+  <div class="stars">${stars}</div>
+  <div style="color:var(--mut);font-size:14px">正确率 ${rate}% · ${rate>=90?'太棒了！':rate>=60?'不错，继续加油！':'加油，错题再练练'}</div>
+ </div>`);
+ app.appendChild(r);
+ const btns=el(`<div class="qnav" style="margin-top:18px"><button class="btn ghost" style="flex:1" onclick="selSub()">返回科目</button><button class="btn pri" style="flex:1" onclick="startQuiz()">再做一遍</button></div>`);
+ app.appendChild(btns);
+ // 错题
+ const wr=quiz.ans.filter(a=>!a.ok);
+ if(wr.length){
+  app.appendChild(el(`<h2 class="sec">本次错题（${wr.length}）</h2>`));
+  wr.forEach(a=>{
+   app.appendChild(el(`<div class="witem"><div class="wt">${a.q}</div><div style="font-size:13px;color:var(--bad)">你的答案：${a.you}</div><div class="wa">正确：${a.a}</div>${a.e?`<div class="we">${a.e}</div>`:''}</div>`));
+  });
+ }
+}
+
+home();
+</script>
+</body>
+</html>
