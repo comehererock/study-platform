@@ -139,7 +139,11 @@ const Q={
   {t:"choice",q:"小红排队，从前往后数第5，从后往前数第4，这队共有几人？",o:["8人","9人","7人","10人"],a:0,e:"5+4－1=8人（小红被数两次，减1）。"},
   {t:"fill",q:"△+△+△=9，△+○=7，○＝？（写数字）",a:"4",e:"△=9÷3=3，○=7－3=4。"},
   {t:"choice",q:"树上有5只鸟，飞走2只又飞来3只，再飞走4只，现在剩几只？",o:["1只","2只","3只","4只"],a:1,e:"5－2+3－4=2只。"},
-  {t:"choice",q:"用1、2、3能组成几个不同的两位数？",o:["3个","6个","9个","5个"],a:1,e:"十位3选、个位2选：3×2=6个（12,13,21,23,31,32）。"}
+  {t:"choice",q:"用1、2、3能组成几个不同的两位数？",o:["3个","6个","9个","5个"],a:1,e:"十位3选、个位2选：3×2=6个（12,13,21,23,31,32）。"},
+  {t:"judge",q:"小明有5颗糖，吃了2颗又得到3颗，现在有6颗。",a:true,e:"5－2+3=6，按顺序运算。"},
+  {t:"judge",q:"一根绳子对折一次后从中间剪开，得到3段。",a:true,e:"对折1次成2股，剪一刀把2股都断开→3段。"},
+  {t:"fill",q:"找规律填数：2，5，8，11，(  )",a:"14",e:"每次+3，下一个是14。"},
+  {t:"fill",q:"一支铅笔5角钱，买3支一共需要几角？（写数字）",a:"15",e:"5×3=15角。"}
  ],
  chinese:[
   {t:"choice",q:"“日”字加一笔，不能变成下面哪个字？",o:["白","目","田","电"],a:3,e:"白/目/田/甲/由都可由“日”加一笔得到，“电”不是。"},
@@ -154,7 +158,11 @@ const Q={
   {t:"choice",q:"“春”字共有几画？",o:["8画","9画","10画","7画"],a:1,e:"春：三横、撇、捺、日，共9画。"},
   {t:"choice",q:"“上、下、前、后”这类词叫什么？",o:["方位词","动词","名词","形容词"],a:0,e:"表示方向的词叫方位词。"},
   {t:"choice",q:"“一寸光阴一寸金”告诉我们要？",o:["珍惜时间","多存金钱","寸是长度单位","买金子"],a:0,e:"比喻时间宝贵，要珍惜。"},
-  {t:"choice",q:"“日”和“月”合起来是什么字？",o:["明","朋","胆","时"],a:0,e:"日+月=明。"}
+  {t:"choice",q:"“日”和“月”合起来是什么字？",o:["明","朋","胆","时"],a:0,e:"日+月=明。"},
+  {t:"judge",q:"“上”和“下”是一对反义词。",a:true,e:"上↔下，互为反义词。"},
+  {t:"judge",q:"“日”字加一笔可以变成“田”字。",a:true,e:"日加一竖穿过可成田，也可成白、目、甲、由等。"},
+  {t:"fill",q:"《静夜思》“床前明月光”的下一句开头两字是？",a:"疑是",e:"床前明月光，疑是地上霜。"},
+  {t:"fill",q:"补充诗句：一去二三里，烟村四五(  )",a:"家",e:"一去二三里，烟村四五家。"}
  ],
  english:[
   {t:"choice",q:"26个字母中第1个字母是？",o:["A","B","a","Z"],a:0,e:"字母表第一个是 A/a。"},
@@ -169,7 +177,11 @@ const Q={
   {t:"choice",q:"“cat”的首字母是？",o:["A","C","D","B"],a:1,e:"cat 首字母是 C。"},
   {t:"choice",q:"“I am happy”的中文是？",o:["我很难过","我很快乐","我很累","我很饿"],a:1,e:"I am happy=我很快乐。"},
   {t:"choice",q:"apple、banana、orange 都是哪一类？",o:["水果","动物","颜色","衣服"],a:0,e:"都是水果。"},
-  {t:"fill",q:"大写字母 B 的小写是？（写一个字母）",a:"b",e:"B 的小写是 b。"}
+  {t:"fill",q:"大写字母 B 的小写是？（写一个字母）",a:"b",e:"B 的小写是 b。"},
+  {t:"judge",q:"英语一共有26个字母，其中元音字母有5个。",a:true,e:"26个字母，元音 a e i o u 共5个。"},
+  {t:"judge",q:"单词“apple”的首字母是 A。",a:true,e:"apple 以 A 开头。"},
+  {t:"fill",q:"早上见面打招呼：Good (  )（填一个英文单词）",a:"morning",e:"Good morning=早上好。"},
+  {t:"fill",q:"按字母表顺序：A、B、C、(  )、E，括号里是？（大小写均可）",a:"d|D",e:"字母表第四个是 D/d。"}
  ]
 },
 2:{
@@ -186,7 +198,11 @@ const Q={
   {t:"choice",q:"一根木头锯成5段要16分钟，每锯一次几分钟？",o:["3分钟","4分钟","5分钟","8分钟"],a:1,e:"锯5段=锯4次，16÷4=4分钟。"},
   {t:"choice",q:"鸡兔共8只、脚共22只，兔有几只？",o:["2只","3只","4只","5只"],a:1,e:"假设全鸡16脚，多6脚，每兔多2脚→兔3只。"},
   {t:"choice",q:"3个小朋友排成一队，有几种排法？",o:["3种","6种","9种","8种"],a:1,e:"3×2×1=6种。"},
-  {t:"choice",q:"用铁丝围成长5厘米宽3厘米的长方形，铁丝长多少？",o:["15厘米","16厘米","8厘米","30厘米"],a:1,e:"周长(5+3)×2=16厘米。"}
+  {t:"choice",q:"用铁丝围成长5厘米宽3厘米的长方形，铁丝长多少？",o:["15厘米","16厘米","8厘米","30厘米"],a:1,e:"周长(5+3)×2=16厘米。"},
+  {t:"judge",q:"3×0 和 0+0+0 的结果相等。",a:true,e:"3×0表示3个0相加，结果都是0。"},
+  {t:"judge",q:"在 15÷3=5 中，15 是商。",a:false,e:"15是被除数，3是除数，5才是商。"},
+  {t:"fill",q:"找规律填数：3，6，9，12，(  )",a:"15",e:"每次+3，下一个是15。"},
+  {t:"fill",q:"一个正方形有4条边，5个独立的正方形共有几条边？（写数字）",a:"20",e:"4×5=20条边。"}
  ],
  chinese:[
   {t:"choice",q:"“亡羊补牢”告诉我们？",o:["及时补救还不晚","羊很贵","牢要修好","晚了没用"],a:0,e:"亡羊补牢：出了问题及时补救，可避免更大损失。"},
@@ -201,7 +217,11 @@ const Q={
   {t:"choice",q:"“坐井观天”告诉我们？",o:["要勇敢","眼界要开阔","井很深","天很大"],a:1,e:"不要做目光短浅的人。"},
   {t:"choice",q:"“白毛浮绿水”下一句是？",o:["曲项向天歌","红掌拨清波","春风吹又生","处处闻啼鸟"],a:1,e:"《咏鹅》：白毛浮绿水，红掌拨清波。"},
   {t:"choice",q:"“可爱的熊猫”中应填哪个字？",o:["的","地","得","着"],a:0,e:"修饰名词用“的”。"},
-  {t:"choice",q:"下列是AABB式词语的是？",o:["绿油油","高高兴兴","红彤彤","亮晶晶"],a:1,e:"AABB式如高高兴兴、开开心心。"}
+  {t:"choice",q:"下列是AABB式词语的是？",o:["绿油油","高高兴兴","红彤彤","亮晶晶"],a:1,e:"AABB式如高高兴兴、开开心心。"},
+  {t:"judge",q:"“画蛇添足”比喻做了多余的事，反而把事情弄糟。",a:true,e:"画蛇添足：多此一举反而坏事。"},
+  {t:"judge",q:"《春晓》的作者是李白。",a:false,e:"《春晓》作者是孟浩然，不是李白。"},
+  {t:"fill",q:"补充成语：亡(  )补牢",a:"羊",e:"亡羊补牢：丢了羊再修羊圈。"},
+  {t:"fill",q:"《咏鹅》“白毛浮绿水”下一句是“(  )拨清波”",a:"红掌",e:"白毛浮绿水，红掌拨清波。"}
  ],
  english:[
   {t:"choice",q:"“banana”的中文是？",o:["苹果","香蕉","葡萄","西瓜"],a:1,e:"banana=香蕉。"},
@@ -212,11 +232,15 @@ const Q={
   {t:"choice",q:"“How old are you?”问的是什么？",o:["姓名","年龄","颜色","爱好"],a:1,e:"How old are you=你多大了(年龄)。"},
   {t:"choice",q:"“foot”的复数是？",o:["foots","feet","footes","feets"],a:1,e:"foot→feet，不规则变化。"},
   {t:"choice",q:"“stand up”的中文是？",o:["坐下","起立","站立不动","跳起"],a:1,e:"stand up=起立。"},
-  {t:"fill",q:"I have two ___ .（填foot的复数）",a:"feet",e:"foot复数 feet（不规则）。"},
+  {t:"fill",q:"写出“cat”的复数形式（填英文）",a:"cats",e:"cat直接加s：cats。"},
   {t:"choice",q:"What color is the sky? 应回答？",o:["It is blue.","It is red.","I am fine.","Thank you."],a:0,e:"问天空颜色，答蓝色。"},
   {t:"choice",q:"“he”的对应词（女她）是？",o:["she","his","her","him"],a:0,e:"he→she。"},
   {t:"choice",q:"“stand up”的反义是？",o:["sit down","stand by","get up","go on"],a:0,e:"stand up↔sit down。"},
-  {t:"choice",q:"“box”的复数是？",o:["boxs","boxes","box","boxies"],a:1,e:"以x结尾加es：boxes。"}
+  {t:"choice",q:"“box”的复数是？",o:["boxs","boxes","box","boxies"],a:1,e:"以x结尾加es：boxes。"},
+  {t:"judge",q:"“foot”的复数形式是“feet”。",a:true,e:"foot→feet，不规则变化。"},
+  {t:"judge",q:"“How old are you?”是在问对方的名字。",a:false,e:"How old are you 问的是年龄。"},
+  {t:"fill",q:"“teacher”的中文是？（写中文）",a:"老师",e:"teacher=老师。"},
+  {t:"fill",q:"“mother”对应的“爸爸”英文是？（填英文）",a:"father",e:"father=爸爸，与mother对应。"}
  ]
 },
 3:{
@@ -233,7 +257,11 @@ const Q={
   {t:"choice",q:"找规律：3，6，12，24，(  )",o:["36","48","30","42"],a:1,e:"每次×2，下一个48。"},
   {t:"choice",q:"正方形周长20，面积是？",o:["20","25","16","400"],a:1,e:"边长=20÷4=5，面积=5×5=25。"},
   {t:"choice",q:"妈妈年龄是女儿的4倍，5年后妈妈仍比女儿大30岁，女儿今年几岁？",o:["8岁","10岁","12岁","15岁"],a:1,e:"年龄差=3×女儿=30，女儿=10岁。"},
-  {t:"choice",q:"甲说“我不是最高”，乙说“我比丙矮”，三人中最高的是？",o:["甲","乙","丙","无法确定"],a:2,e:"乙比丙矮→丙>乙；甲不是最高→丙最高。"}
+  {t:"choice",q:"甲说“我不是最高”，乙说“我比丙矮”，三人中最高的是？",o:["甲","乙","丙","无法确定"],a:2,e:"乙比丙矮→丙>乙；甲不是最高→丙最高。"},
+  {t:"judge",q:"两个面积相等的正方形，它们的周长也一定相等。",a:true,e:"正方形面积相等→边长相等→周长相等。"},
+  {t:"judge",q:"边长4厘米的正方形，它的周长和面积相等。",a:false,e:"周长=16厘米，面积=16平方厘米，单位不同不能比较。"},
+  {t:"fill",q:"一个数除以7商9余4，这个数是？（写数字）",a:"67",e:"7×9+4=67。"},
+  {t:"fill",q:"长方形长8厘米、宽5厘米，周长是几厘米？",a:"26",e:"(8+5)×2=26厘米。"}
  ],
  chinese:[
   {t:"choice",q:"“掩耳盗铃”比喻？",o:["自欺欺人","勇敢做事","聪明机智","贪心不足"],a:0,e:"掩耳盗铃：自己欺骗自己。"},
@@ -248,7 +276,11 @@ const Q={
   {t:"choice",q:"“叶公好龙”告诉我们？",o:["龙很可怕","不要做表里不一的人","要喜欢动物","要勇敢"],a:1,e:"讽刺表里不一、并非真心喜欢。"},
   {t:"choice",q:"“洛阳亲友如相问”下一句是？",o:["一片冰心在玉壶","天涯若比邻","更上一层楼","孤帆远影碧空尽"],a:0,e:"王昌龄《芙蓉楼送辛渐》：一片冰心在玉壶。"},
   {t:"choice",q:"“小鸟在枝头唱歌”用了什么修辞？",o:["比喻","拟人","夸张","排比"],a:1,e:"把小鸟当人写，是拟人。"},
-  {t:"choice",q:"《村居》“拂堤杨柳醉春烟”的作者是？",o:["高鼎","李白","杜甫","白居易"],a:0,e:"高鼎《村居》：草长莺飞二月天……"}
+  {t:"choice",q:"《村居》“拂堤杨柳醉春烟”的作者是？",o:["高鼎","李白","杜甫","白居易"],a:0,e:"高鼎《村居》：草长莺飞二月天……"},
+  {t:"judge",q:"“欲穷千里目，更上一层楼”中“更”是“再、又”的意思。",a:true,e:"更=再，再上一层楼。"},
+  {t:"judge",q:"“掩耳盗铃”的故事告诉我们不要自欺欺人。",a:true,e:"掩耳盗铃：自己欺骗自己，不可取。"},
+  {t:"fill",q:"补充诗句：欲穷千里目，更上一层(  )",a:"楼",e:"欲穷千里目，更上一层楼。"},
+  {t:"fill",q:"写出“掩耳盗铃”中“盗”的意思（一个字）",a:"偷",e:"盗=偷窃。"}
  ],
  english:[
   {t:"choice",q:"It's ___ apple.",o:["a","an","the","/" ],a:1,e:"apple以元音开头用 an。"},
@@ -263,7 +295,11 @@ const Q={
   {t:"choice",q:"I have a pen. ___ is red. 填？",o:["It","They","He","She"],a:0,e:"指代一支笔用 It。"},
   {t:"choice",q:"“go”的第三人称单数形式是？",o:["go","goes","going","went"],a:1,e:"go→goes。"},
   {t:"choice",q:"What is your favorite color? 应回答？",o:["I am fine.","My favorite color is blue.","Yes, I do.","It is mine."],a:1,e:"答最喜欢的颜色。"},
-  {t:"choice",q:"“run”的 ing 形式是？",o:["runing","running","runnin","run"],a:1,e:"双写n再加ing：running。"}
+  {t:"choice",q:"“run”的 ing 形式是？",o:["runing","running","runnin","run"],a:1,e:"双写n再加ing：running。"},
+  {t:"judge",q:"单词“book”的复数直接在词尾加“s”。",a:true,e:"book→books，直接加s。"},
+  {t:"judge",q:"“She is a teacher.”中的“is”可以换成“am”。",a:false,e:"She配is，I才配am。"},
+  {t:"fill",q:"写出“boy”的复数形式（填英文）",a:"boys",e:"boy直接加s：boys。"},
+  {t:"fill",q:"Nice to (  ) you!（填一个英文词，表示“见到”）",a:"meet",e:"Nice to meet you=很高兴见到你。"}
  ]
 },
 4:{
@@ -280,7 +316,11 @@ const Q={
   {t:"choice",q:"能同时被2、3、5整除的最小三位数是？",o:["100","120","150","60"],a:1,e:"2、3、5最小公倍数30，最小三位数公倍数=120。"},
   {t:"choice",q:"甲是乙的2倍、乙是丙的2倍，三数之和35，丙是？",o:["5","7","10","20"],a:0,e:"甲=4丙、乙=2丙、丙，和7丙=35，丙=5。"},
   {t:"choice",q:"长方形周长30、长比宽多3，面积是？",o:["54","56","48","60"],a:0,e:"长+宽=15，长－宽=3→长9宽6，面积54。"},
-  {t:"choice",q:"找规律：2，5，10，17，26，(  )",o:["35","37","38","34"],a:1,e:"差为3,5,7,9,11，下一个26+11=37。"}
+  {t:"choice",q:"找规律：2，5，10，17，26，(  )",o:["35","37","38","34"],a:1,e:"差为3,5,7,9,11，下一个26+11=37。"},
+  {t:"judge",q:"任何两个不同的质数相乘的积，至少有4个因数。",a:true,e:"积pq的因数有1、p、q、pq，共4个。"},
+  {t:"judge",q:"一个三角形中最多只能有一个钝角。",a:true,e:"三角形内角和180°，至多一个钝角。"},
+  {t:"fill",q:"用0、1、2、3组成无重复数字的最大三位数是？",a:"321",e:"从大到小排列，百位取最大的3：321。"},
+  {t:"fill",q:"1+2+3+……+20＝？（写数字）",a:"210",e:"(1+20)×20÷2=210。"}
  ],
  chinese:[
   {t:"choice",q:"“滥竽充数”告诉我们？",o:["没有真本事混不长久","乐器很好听","人多力量大","要勤学"],a:0,e:"没有真本领终会露馅。"},
@@ -295,7 +335,11 @@ const Q={
   {t:"choice",q:"“卧薪尝胆”的主人公是？",o:["夫差","勾践","范蠡","西施"],a:1,e:"越王勾践卧薪尝胆复国。"},
   {t:"choice",q:"“不知细叶谁裁出”下一句是？",o:["二月春风似剪刀","万条垂下绿丝绦","春风又绿江南岸","柳暗花明又一村"],a:0,e:"贺知章《咏柳》：二月春风似剪刀。"},
   {t:"choice",q:"“停车坐爱枫林晚”中“坐”的意思是？",o:["坐下","因为","乘坐","座位"],a:1,e:"坐=因为。"},
-  {t:"choice",q:"“大漠孤烟直，长河落日圆”用了什么修辞？",o:["比喻","拟人","对偶","夸张"],a:2,e:"两句结构对称，是对偶。"}
+  {t:"choice",q:"“大漠孤烟直，长河落日圆”用了什么修辞？",o:["比喻","拟人","对偶","夸张"],a:2,e:"两句结构对称，是对偶。"},
+  {t:"judge",q:"“己所不欲，勿施于人”意思是自己不愿意的，不要强加给别人。",a:true,e:"出自《论语》，推己及人。"},
+  {t:"judge",q:"“四面楚歌”的故事主人公是刘邦。",a:false,e:"主人公是项羽，被围垓下四面楚歌。"},
+  {t:"fill",q:"补充诗句：海内存知己，天涯若(  )",a:"比邻",e:"天涯若比邻。"},
+  {t:"fill",q:"补充诗句：飞流直下三千尺，疑是银河落(  )天",a:"九",e:"李白《望庐山瀑布》：疑是银河落九天。"}
  ],
  english:[
   {t:"choice",q:"He ___ to school every day.",o:["go","goes","going","went"],a:1,e:"第三人称单数一般现在时加 es：goes。"},
@@ -310,7 +354,11 @@ const Q={
   {t:"choice",q:"She ___ TV every evening.",o:["watch","watches","watching","watched"],a:1,e:"三单加es：watches。"},
   {t:"choice",q:"What does he do? 应回答？",o:["He is a teacher.","He is tall.","Yes, he does.","I am fine."],a:0,e:"问职业，答 He is a teacher."},
   {t:"choice",q:"two ___ of bread",o:["piece","pieces","piecess","piece of"],a:1,e:"piece复数 pieces。"},
-  {t:"choice",q:"tall 的最高级是？",o:["taller","tallest","most tall","tall"],a:1,e:"短词加 est：tallest。"}
+  {t:"choice",q:"tall 的最高级是？",o:["taller","tallest","most tall","tall"],a:1,e:"短词加 est：tallest。"},
+  {t:"judge",q:"“run”的过去式是“ran”。",a:true,e:"run→ran，不规则。"},
+  {t:"judge",q:"“I played football yesterday.”是一般现在时。",a:false,e:"played是过去式，属一般过去时。"},
+  {t:"fill",q:"写出“big”的比较级（填英文）",a:"bigger",e:"重读闭音节双写g再加er：bigger。"},
+  {t:"fill",q:"There (  ) two books on the desk.（填be动词）",a:"are",e:"复数用are。"}
  ]
 },
 5:{
@@ -327,7 +375,11 @@ const Q={
   {t:"choice",q:"甲乙相向而行，甲速50乙速70，相遇时甲走了100km，乙走了多少？",o:["100km","140km","120km","70km"],a:1,e:"相遇时间=100÷50=2h，乙走70×2=140km。"},
   {t:"choice",q:"60的因数共有几个？",o:["8个","10个","12个","6个"],a:2,e:"60=2²×3×5，因数个数(2+1)(1+1)(1+1)=12个。"},
   {t:"choice",q:"方程 3(x－2)＝15，x＝？",o:["5","7","9","3"],a:1,e:"x－2=5，x=7。"},
-  {t:"choice",q:"梯形上底4、下底6、高5，面积是？",o:["25","30","15","20"],a:0,e:"(4+6)×5÷2=25。"}
+  {t:"choice",q:"梯形上底4、下底6、高5，面积是？",o:["25","30","15","20"],a:0,e:"(4+6)×5÷2=25。"},
+  {t:"judge",q:"所有的质数都是奇数。",a:false,e:"2是质数也是偶数，是唯一的偶质数。"},
+  {t:"judge",q:"一个数的因数个数是有限的，倍数个数是无限的。",a:true,e:"因数有限、倍数无限。"},
+  {t:"fill",q:"方程 5x－8＝12，x＝？（写数字）",a:"4",e:"5x=20，x=4。"},
+  {t:"fill",q:"12和18的最小公倍数是？",a:"36",e:"12=2²×3，18=2×3²，LCM=2²×3²=36。"}
  ],
  chinese:[
   {t:"choice",q:"“入木三分”最初形容？",o:["书法笔力雄健","画画逼真","说话深刻","雕刻精巧"],a:0,e:"原形容王羲之书法笔力强劲，后指分析深刻。"},
@@ -342,7 +394,11 @@ const Q={
   {t:"choice",q:"“囊萤映雪”形容？",o:["景色很美","刻苦读书","冰雪聪明","萤火虫多"],a:1,e:"车胤囊萤、孙康映雪，形容家贫苦读。"},
   {t:"choice",q:"“人生自古谁无死”下一句是？",o:["留取丹心照汗青","天下谁人不识君","天涯若比邻","更上一层楼"],a:0,e:"文天祥《过零丁洋》：留取丹心照汗青。"},
   {t:"choice",q:"“学而不思则罔”下一句是？",o:["思而不学则殆","温故而知新","三人行必有我师","学而时习之"],a:0,e:"思而不学则殆。"},
-  {t:"choice",q:"“朱门酒肉臭”下一句是？",o:["路有冻死骨","天涯若比邻","二月春风似剪刀","一片冰心在玉壶"],a:0,e:"杜甫：路有冻死骨。"}
+  {t:"choice",q:"“朱门酒肉臭”下一句是？",o:["路有冻死骨","天涯若比邻","二月春风似剪刀","一片冰心在玉壶"],a:0,e:"杜甫：路有冻死骨。"},
+  {t:"judge",q:"“学而不思则罔，思而不学则殆”告诉我们要把学习和思考结合起来。",a:true,e:"只学不思或只思不学都有害，应学思结合。"},
+  {t:"judge",q:"“人生自古谁无死，留取丹心照汗青”的作者是文天祥。",a:true,e:"文天祥《过零丁洋》。"},
+  {t:"fill",q:"补充诗句：但愿人长久，千里共(  )",a:"婵娟",e:"婵娟指月亮。"},
+  {t:"fill",q:"补充诗句：朱门酒肉臭，路有冻死(  )",a:"骨",e:"杜甫：路有冻死骨。"}
  ],
  english:[
   {t:"choice",q:"I ___ reading a book now.",o:["am","is","are","be"],a:0,e:"I 配 am，现在进行时。"},
@@ -357,7 +413,11 @@ const Q={
   {t:"choice",q:"I ___ never been to Beijing.",o:["am","have","was","did"],a:1,e:"现在完成时：have been。"},
   {t:"choice",q:"good 的最高级是？",o:["better","best","most good","good"],a:1,e:"good→better→best。"},
   {t:"choice",q:"He asked if I ___ tired.",o:["am","was","are","be"],a:1,e:"宾语从句主句过去时，从句用 was。"},
-  {t:"choice",q:"The book ___ by him last year.",o:["wrote","was written","is written","writes"],a:1,e:"被动语态+过去时：was written。"}
+  {t:"choice",q:"The book ___ by him last year.",o:["wrote","was written","is written","writes"],a:1,e:"被动语态+过去时：was written。"},
+  {t:"judge",q:"“good”的比较级是“better”。",a:true,e:"good→better（不规则）。"},
+  {t:"judge",q:"“I will go tomorrow.”是一般过去时。",a:false,e:"will+原形，是一般将来时。"},
+  {t:"fill",q:"写出“bad”的比较级（填英文）",a:"worse",e:"bad→worse（不规则）。"},
+  {t:"fill",q:"写出“write”的过去式（填英文）",a:"wrote",e:"write→wrote（不规则）。"}
  ]
 },
 6:{
@@ -374,7 +434,11 @@ const Q={
   {t:"choice",q:"200g含盐15%的盐水蒸发后浓度变为20%，蒸发了多少克水？",o:["30g","50g","40g","60g"],a:1,e:"盐=200×15%=30g，20%浓度溶液=30÷0.2=150g，蒸发200－150=50g。"},
   {t:"choice",q:"被3除余1、被5除余2的最小正整数是？",o:["7","8","13","22"],a:0,e:"7÷3=2余1，7÷5=1余2，符合。"},
   {t:"choice",q:"半圆的半径为4，面积是？",o:["16π","8π","4π","32π"],a:1,e:"半圆面积=πr²÷2=π×16÷2=8π。"},
-  {t:"choice",q:"甲:乙=3:2，乙:丙=3:4，甲:丙＝？",o:["9:8","1:1","3:4","9:4"],a:0,e:"统一乙：甲:乙:丙=9:6:8，故甲:丙=9:8。"}
+  {t:"choice",q:"甲:乙=3:2，乙:丙=3:4，甲:丙＝？",o:["9:8","1:1","3:4","9:4"],a:0,e:"统一乙：甲:乙:丙=9:6:8，故甲:丙=9:8。"},
+  {t:"judge",q:"圆的周长与直径的比值是π。",a:true,e:"C=πd，所以C÷d=π。"},
+  {t:"judge",q:"一件商品先涨价10%，再降价10%，最终价格不变。",a:false,e:"1.1×0.9=0.99，比原价低1%。"},
+  {t:"fill",q:"一件衣服打八折后售价80元，原价是几元？",a:"100",e:"80÷0.8=100元。"},
+  {t:"fill",q:"圆锥底面半径3、高6，体积是几π？",a:"18",e:"V=1/3πr²h=1/3×π×9×6=18π。"}
  ],
  chinese:[
   {t:"choice",q:"“三人行，必有我师”出自？",o:["《论语》","《孟子》","《荀子》","《诗经》"],a:0,e:"《论语·述而》。"},
@@ -389,7 +453,11 @@ const Q={
   {t:"choice",q:"“千里共婵娟”中“婵娟”指？",o:["月亮","美女","星星","花儿"],a:0,e:"婵娟=月亮。"},
   {t:"choice",q:"“采菊东篱下，悠然见南山”的作者是？",o:["陶渊明","李白","王维","孟浩然"],a:0,e:"陶渊明《饮酒》。"},
   {t:"choice",q:"“三人行，必有我师焉”中“焉”的意思是？",o:["疑问词","在其中、于此","怎么","而且"],a:1,e:"焉=于此，在其中。"},
-  {t:"choice",q:"“出师一表真名世”赞美的是？",o:["诸葛亮","刘备","关羽","曹操"],a:0,e:"陆游赞美诸葛亮《出师表》。"}
+  {t:"choice",q:"“出师一表真名世”赞美的是？",o:["诸葛亮","刘备","关羽","曹操"],a:0,e:"陆游赞美诸葛亮《出师表》。"},
+  {t:"judge",q:"“先天下之忧而忧，后天下之乐而乐”体现了忧国忧民的情怀。",a:true,e:"范仲淹《岳阳楼记》，忧国忧民。"},
+  {t:"judge",q:"“落红不是无情物”中“落红”指的是落叶。",a:false,e:"落红指落花，不是落叶。"},
+  {t:"fill",q:"补充诗句：采菊东篱下，悠然见(  )",a:"南山",e:"陶渊明《饮酒》：悠然见南山。"},
+  {t:"fill",q:"补充诗句：人生自古谁无死，留取丹心照(  )",a:"汗青",e:"文天祥：留取丹心照汗青。"}
  ],
  english:[
   {t:"choice",q:"I ___ a letter tomorrow.",o:["write","will write","wrote","writing"],a:1,e:"tomorrow 用 will+原形：一般将来时。"},
@@ -404,7 +472,11 @@ const Q={
   {t:"choice",q:"The letter ___ yesterday.",o:["sent","was sent","is sent","sends"],a:1,e:"被动+过去：was sent。"},
   {t:"choice",q:"Neither he nor I ___ a teacher.",o:["am","is","are","be"],a:0,e:"neither...nor 就近原则，I 配 am。"},
   {t:"choice",q:"He said he ___ come the next day.",o:["will","would","can","could"],a:1,e:"过去将来时：would。"},
-  {t:"choice",q:"The number of students in our class ___ 50.",o:["is","are","am","be"],a:0,e:"the number of+复数，谓语用单数 is。"}
+  {t:"choice",q:"The number of students in our class ___ 50.",o:["is","are","am","be"],a:0,e:"the number of+复数，谓语用单数 is。"},
+  {t:"judge",q:"“interesting”的比较级是“more interesting”。",a:true,e:"多音节词用more+原级。"},
+  {t:"judge",q:"“The number of students”作主语时，谓语动词用复数形式。",a:false,e:"the number of+复数，谓语用单数。"},
+  {t:"fill",q:"My father (  ) in a hospital.（填work的正确形式）",a:"works",e:"第三人称单数加s：works。"},
+  {t:"fill",q:"Look! The boys (  ) football on the playground.（填play的正确形式）",a:"are playing",e:"Look提示现在进行时：are playing。"}
  ]
 }
 };
@@ -482,13 +554,22 @@ function selSub(){
 }
 
 let quiz={items:[],i:0,ans:[],ok:0,locked:false,streak:0,maxStreak:0};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function startQuiz(){
- quiz={items:Q[cur.g][cur.sb].slice(),i:0,ans:[],ok:0,locked:false,streak:0,maxStreak:0};
+ // 随机出题：打乱题目顺序，并打乱选择题选项顺序（正确答案索引同步调整），每次进入答题都不一样
+ const pool=Q[cur.g][cur.sb].map(it=>{
+  const c=Object.assign({},it);
+  if(c.t==='choice'){const o=c.o.map((t,i)=>({t,ok:i===c.a}));shuffle(o);c.o=o.map(x=>x.t);c.a=o.findIndex(x=>x.ok)}
+  return c;
+ });
+ shuffle(pool);
+ quiz={items:pool,i:0,ans:[],ok:0,locked:false,streak:0,maxStreak:0};
  renderQ();
 }
 function renderQ(){
  const total=quiz.items.length, idx=quiz.i, it=quiz.items[idx];
  if(!it){result();return}
+ quiz.locked=false; // 每渲染一道新题都解锁，修复：答完一题后 locked 未重置导致下一题点击无反应
  setMascot('think');
  app.innerHTML='';
  app.appendChild(el(`<div class="backbar"><button class="btn sm ghost" onclick="selSub()">← 返回</button><b>${SUBS.find(s=>s.k===cur.sb).n} · ${cur.g}年级</b></div>`));
@@ -556,7 +637,6 @@ function answer(val,disp,btn,it){
   inp.style.borderColor=correct?'var(--ok)':'var(--bad)';
   inp.style.background=correct?'#16351f':'#3a1414';
   if(!correct){
-   box.appendChild?0:0;
    // 显示正确答案
    const ca=el(`<div style="margin-top:9px;font-size:14px;color:var(--ok)">正确答案：${it.a}</div>`);
    document.querySelector('.qbox').insertBefore(ca, document.getElementById('exp'));
